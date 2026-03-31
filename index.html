@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sree — Developer Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-start: #020409;
+      --bg-mid: #050d1a;
+      --bg-end: #0a0520;
+      --accent: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.35);
+      --accent-soft: rgba(59, 130, 246, 0.12);
+      --glass-bg: rgba(255, 255, 255, 0.035);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-hover: rgba(255, 255, 255, 0.065);
+      --text-primary: #f0f4ff;
+      --text-secondary: #8b9cc8;
+      --text-muted: #4a5578;
+      --radius: 20px;
+      --transition: 0.3s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg-start);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── BACKGROUND ── */
+    .bg-canvas {
+      position: fixed; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 10%, rgba(59,130,246,0.1) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 80%, rgba(99,60,180,0.12) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 70% at 50% 50%, rgba(5,13,26,1) 0%, transparent 100%),
+        linear-gradient(160deg, #020409 0%, #050d1a 45%, #0a0520 100%);
+    }
+
+    .bg-grid {
+      position: fixed; inset: 0; z-index: 0; opacity: 0.025;
+      background-image:
+        linear-gradient(rgba(59,130,246,0.8) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,130,246,0.8) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 60px;
+      background: rgba(2, 4, 9, 0.6);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.4rem;
+      color: var(--text-primary); text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+
+    .nav-links a {
+      color: var(--text-secondary); text-decoration: none;
+      font-size: 0.875rem; font-weight: 400; letter-spacing: 0.3px;
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
+
+    /* ── SECTIONS ── */
+    section {
+      position: relative; z-index: 1;
+      max-width: 1000px; margin: 0 auto;
+      padding: 120px 40px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center; padding-top: 140px;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(59,130,246,0.25);
+      border-radius: 100px; padding: 6px 16px;
+      font-size: 0.78rem; font-weight: 500;
+      color: var(--accent); letter-spacing: 0.8px;
+      text-transform: uppercase; margin-bottom: 32px;
+    }
+
+    .hero-badge::before {
+      content: ''; width: 6px; height: 6px;
+      background: var(--accent); border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3.5rem, 9vw, 6.5rem);
+      font-weight: 800; line-height: 1;
+      letter-spacing: -3px; margin-bottom: 12px;
+    }
+
+    .hero h1 .name-highlight {
+      background: linear-gradient(135deg, #fff 0%, #93c5fd 50%, var(--accent) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-role {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      font-weight: 600; color: var(--text-secondary);
+      letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .hero-tagline {
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      color: var(--text-muted); max-width: 480px;
+      line-height: 1.75; margin-bottom: 48px;
+      font-weight: 300;
+    }
+
+    .hero-cta {
+      display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 28px; border-radius: 100px;
+      font-size: 0.875rem; font-weight: 500;
+      text-decoration: none; transition: all var(--transition);
+      cursor: pointer; border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 30px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      background: #60a5fa;
+      box-shadow: 0 0 45px rgba(59,130,246,0.5);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background: var(--glass-bg);
+      color: var(--text-secondary);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-ghost:hover {
+      background: var(--glass-hover);
+      color: var(--text-primary);
+      border-color: rgba(255,255,255,0.15);
+      transform: translateY(-2px);
+    }
+
+    /* ── SCROLL INDICATOR ── */
+    .scroll-hint {
+      position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: var(--text-muted); font-size: 0.72rem; letter-spacing: 1.5px;
+      text-transform: uppercase; animation: float 3s ease-in-out infinite;
+    }
+
+    .scroll-hint::after {
+      content: ''; width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-label {
+      display: inline-block;
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 800; letter-spacing: -1.5px;
+      color: var(--text-primary); margin-bottom: 48px;
+      line-height: 1.1;
+    }
+
+    /* ── GLASS CARD ── */
+    .glass-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      transition: all var(--transition);
+    }
+
+    /* ── ABOUT ── */
+    .about-card {
+      padding: 48px 52px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: var(--text-secondary); line-height: 1.85;
+      font-size: 1rem; font-weight: 300; margin-bottom: 20px;
+    }
+
+    .about-text p:last-child { margin-bottom: 0; }
+
+    .about-text strong { color: var(--text-primary); font-weight: 500; }
+
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    }
+
+    .stat-item {
+      background: rgba(59,130,246,0.06);
+      border: 1px solid rgba(59,130,246,0.15);
+      border-radius: 14px; padding: 24px 20px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem; font-weight: 800;
+      color: var(--accent); line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem; color: var(--text-muted);
+      letter-spacing: 0.5px; font-weight: 400;
+    }
+
+    /* ── SKILLS STRIP ── */
+    .skills-strip {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px;
+    }
+
+    .skill-tag {
+      padding: 7px 16px; border-radius: 100px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      font-size: 0.8rem; color: var(--text-secondary);
+      font-weight: 400; letter-spacing: 0.3px;
+      transition: all var(--transition);
+    }
+
+    .skill-tag:hover {
+      background: var(--accent-soft);
+      border-color: rgba(59,130,246,0.3);
+      color: var(--accent);
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      padding: 36px 32px; cursor: default;
+      position: relative; overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 80% 20%, rgba(59,130,246,0.06), transparent 60%);
+      opacity: 0; transition: opacity var(--transition);
+      border-radius: inherit;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px) scale(1.01);
+      border-color: rgba(59,130,246,0.3);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 30px var(--accent-glow);
+      background: var(--glass-hover);
+    }
+
+    .project-card:hover::before { opacity: 1; }
+
+    .project-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(59,130,246,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 24px;
+    }
+
+    .project-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem; font-weight: 700;
+      color: var(--text-primary); margin-bottom: 10px;
+      letter-spacing: -0.3px;
+    }
+
+    .project-desc {
+      font-size: 0.9rem; color: var(--text-secondary);
+      line-height: 1.7; font-weight: 300; margin-bottom: 24px;
+    }
+
+    .project-tags {
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+
+    .project-tag {
+      padding: 5px 12px; border-radius: 100px;
+      font-size: 0.75rem; font-weight: 500;
+      background: rgba(59,130,246,0.1);
+      border: 1px solid rgba(59,130,246,0.2);
+      color: var(--accent); letter-spacing: 0.3px;
+    }
+
+    /* ── CONTACT ── */
+    .contact-inner {
+      max-width: 600px; margin: 0 auto; text-align: center;
+    }
+
+    .contact-inner .section-title { text-align: center; }
+
+    .contact-card {
+      padding: 48px;
+    }
+
+    .contact-desc {
+      color: var(--text-secondary); line-height: 1.75;
+      margin-bottom: 36px; font-size: 1rem; font-weight: 300;
+    }
+
+    .contact-links {
+      display: flex; flex-wrap: wrap; gap: 14px; justify-content: center;
+      margin-bottom: 36px;
+    }
+
+    .contact-link {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 12px 24px; border-radius: 100px;
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      color: var(--text-secondary); text-decoration: none;
+      font-size: 0.875rem; font-weight: 400;
+      transition: all var(--transition); backdrop-filter: blur(10px);
+    }
+
+    .contact-link:hover {
+      background: var(--accent-soft);
+      border-color: rgba(59,130,246,0.35);
+      color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(59,130,246,0.15);
+    }
+
+    .contact-link .icon { font-size: 1rem; }
+
+    /* ── DIVIDER ── */
+    .divider {
+      position: relative; z-index: 1;
+      max-width: 1000px; margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .divider hr {
+      border: none;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative; z-index: 1;
+      text-align: center; padding: 36px 40px;
+      color: var(--text-muted); font-size: 0.8rem; font-weight: 300;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    footer span { color: var(--accent); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 18px 24px; }
+      .nav-links { display: none; }
+      section { padding: 80px 24px; }
+      .about-card { grid-template-columns: 1fr; padding: 32px 28px; gap: 32px; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+      .contact-card { padding: 32px 24px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 { letter-spacing: -2px; }
+      .about-stats { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-canvas"></div>
+  <div class="bg-grid"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">sree<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">Available for Internships</div>
+    <p class="hero-role">Developer & Designer</p>
+    <h1><span class="name-highlight">Sree</span></h1>
+    <p class="hero-tagline">
+      Building clean, functional things on the web — one project at a time.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+    </div>
+    <div class="scroll-hint">Scroll</div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <span class="section-label">About Me</span>
+    <h2 class="section-title">Chemistry grad turned<br>code enthusiast</h2>
+    <div class="glass-card about-card">
+      <div class="about-text">
+        <p>
+          I'm <strong>Sree</strong>, a beginner developer with a background in <strong>chemistry</strong>, currently exploring the world of web development and programming with genuine curiosity.
+        </p>
+        <p>
+          I focus on building <strong>simple, functional projects</strong> while continuously improving my skills in HTML, CSS, and Python. I care about clean design, well-structured code, and learning something new every day.
+        </p>
+        <div class="skills-strip">
+          <span class="skill-tag">HTML</span>
+          <span class="skill-tag">CSS</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Clean Design</span>
+          <span class="skill-tag">Problem Solving</span>
+        </div>
+      </div>
+      <div class="about-stats">
+        <div class="stat-item">
+          <div class="stat-num">2+</div>
+          <div class="stat-label">Projects Built</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Tech Skills</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Curiosity</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Self-Driven</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><hr></div>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <span class="section-label">Projects</span>
+    <h2 class="section-title">Things I've built</h2>
+    <div class="projects-grid">
+
+      <div class="glass-card project-card">
+        <div class="project-icon">💰</div>
+        <div class="project-title">Expense Tracker</div>
+        <p class="project-desc">
+          A command-line application to log, categorise, and summarise personal expenses. Helps visualise spending patterns and manage budgets with a clean, structured output.
+        </p>
+        <div class="project-tags">
+          <span class="project-tag">Python</span>
+          <span class="project-tag">CLI</span>
+          <span class="project-tag">Data Handling</span>
+        </div>
+      </div>
+
+      <div class="glass-card project-card">
+        <div class="project-icon">🌴</div>
+        <div class="project-title">Kerala Tourism Website</div>
+        <p class="project-desc">
+          A visually rich static website showcasing the beauty of Kerala — its backwaters, culture, and destinations. Designed with an emphasis on layout, typography, and responsiveness.
+        </p>
+        <div class="project-tags">
+          <span class="project-tag">HTML</span>
+          <span class="project-tag">CSS</span>
+          <span class="project-tag">Responsive</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"><hr></div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <span class="section-label">Contact</span>
+      <h2 class="section-title">Let's connect</h2>
+      <div class="glass-card contact-card">
+        <p class="contact-desc">
+          I'm currently open to internship opportunities and collaborations. If you have a project in mind or just want to say hello — my inbox is always open.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:sreelal0072003s@gmail.com" class="contact-link">
+            <span class="icon">✉️</span> sreelal0072003s@gmail.com
+          </a>
+          <a href="https://github.com/srii404" target="_blank" class="contact-link">
+            <span class="icon">🐙</span> GitHub
+          </a>
+          <a href="https://linkedin.com.in/sree-lal-2531353b7" target="_blank" class="contact-link">
+            <span class="icon">💼</span> LinkedIn
+          </a>
+        </div>
+        <a href="mailto:sree@email.com" class="btn btn-primary" style="margin: 0 auto; display: inline-flex;">
+          Say Hello →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    Designed & built by <span>Sree</span> &nbsp;·&nbsp; 2025
+  </footer>
+
+</body>
+</html>
